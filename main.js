@@ -1,12 +1,10 @@
-const fs = require("fs")
+const readFilePromise = require("./readFile");
 
-console.log("Hello world 1");
-
-let mes = "Welcome!";
-
-const myPromise = new Promise((mes) => {
-    console.log(mes)
-});
-
-console.log("Hello world 2");
-
+readFilePromise()
+    .then((data) => {
+        console.log("Welcoming:");
+        console.log(data);
+    })
+    .catch((err) => {
+        console.log("Error:", err);
+    });
